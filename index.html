@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ときめきユリチャロス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --bg:#ffeef5;--bg2:#fff7e8;--panel:#fffdfd;--ink:#43253a;--sub:#8a637c;
+ --pink:#ff6fa5;--pink-d:#e84b84;--rose:#c2185b;--sky:#7ec8e3;--mint:#57c7a3;
+ --gold:#f2b544;--line:#f3c6d8;--shadow:0 10px 28px rgba(194,24,91,.16);
+ --btn:#fff;--btn-ink:#43253a;
+}
+@media (prefers-color-scheme:dark){
+ :root{--bg:#241423;--bg2:#2d1a2b;--panel:#382138;--ink:#ffeef5;--sub:#d8a9c4;
+ --line:#5c3555;--shadow:0 10px 28px rgba(0,0,0,.45);--btn:#47294a;--btn-ink:#ffeef5}
+}
+html,body{margin:0;padding:0}
+body{
+ font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;
+ background:
+  radial-gradient(circle at 12% 8%,rgba(255,183,213,.55),transparent 34%),
+  radial-gradient(circle at 88% 18%,rgba(126,200,227,.4),transparent 36%),
+  linear-gradient(180deg,var(--bg),var(--bg2));
+ color:var(--ink);min-height:100dvh;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+#app{max-width:560px;margin:0 auto;padding:10px 12px 26px;min-height:100dvh;display:flex;flex-direction:column}
+button{font-family:inherit;cursor:pointer;border:none;color:var(--btn-ink)}
+button:active{transform:translateY(1px) scale(.99)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+
+/* ---------- title ---------- */
+.title-wrap{text-align:center;padding-top:8px}
+.title-sub{font-size:13px;font-weight:800;letter-spacing:.35em;color:var(--rose)}
+@media(prefers-color-scheme:dark){.title-sub{color:#ffb7d5}}
+h1.game-title{
+ font-family:"Kaisei Decol",serif;font-size:clamp(30px,9vw,46px);line-height:1.25;margin:6px 0 2px;
+ background:linear-gradient(90deg,#e84b84,#ff8fab 45%,#f2a65a);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 0 rgba(255,255,255,.7));
+}
+.title-hearts{color:var(--pink);font-size:15px;letter-spacing:.5em;margin:2px 0 4px}
+.title-cast{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:2px -6px 0}
+.title-cast .cast{width:17.5%;max-width:92px}
+.title-cast .cast.main{width:24%;max-width:128px}
+.title-cast svg{width:100%;height:auto;display:block}
+.title-cast .cast-name{font-size:10px;font-weight:800;color:var(--sub);margin-top:1px;white-space:nowrap}
+.menu{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.big-btn{
+ min-height:56px;border-radius:999px;font-size:18px;font-weight:800;background:var(--btn);
+ border:2px solid var(--line);box-shadow:0 4px 0 var(--line);padding:10px 16px;
+}
+.big-btn.primary{background:linear-gradient(180deg,#ff8fab,var(--pink-d));color:#fff;border-color:#d63d78;box-shadow:0 5px 0 #b02a61}
+.big-btn small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.title-row{display:flex;gap:10px}
+.title-row .big-btn{flex:1;font-size:14px;min-height:48px;white-space:nowrap;padding:8px 4px}
+.endings-box{margin-top:16px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:10px 14px;text-align:left}
+.endings-box h3{margin:0 0 6px;font-size:13px;color:var(--rose)}
+@media(prefers-color-scheme:dark){.endings-box h3{color:#ffb7d5}}
+.ending-chip{display:inline-block;margin:2px 3px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg);border:1.5px solid var(--line);color:var(--sub)}
+.ending-chip.got{background:#ffe3ee;color:var(--rose);border-color:var(--pink)}
+@media(prefers-color-scheme:dark){.ending-chip.got{background:#5c2447;color:#ffd3e6}}
+
+/* ---------- common ---------- */
+.topbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.date-pill{flex:1;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;box-shadow:var(--shadow)}
+.date-pill small{color:var(--sub);font-weight:700;font-size:11px;margin-left:6px}
+.icon-btn{min-width:44px;min-height:44px;border-radius:999px;background:var(--btn);border:2px solid var(--line);font-size:17px;font-weight:800;box-shadow:0 3px 0 var(--line);padding:6px 10px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:10px}
+.panel h2{margin:0 0 8px;font-size:16px}
+.hint{font-size:13px;color:var(--sub);font-weight:700;line-height:1.6}
+.param-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px;font-weight:800}
+.param-row .pname{width:52px;flex:none}
+.param-row .pval{width:34px;text-align:right;flex:none}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;transition:width .6s ease}
+.money-row{display:flex;gap:8px;margin-top:8px}
+.money-row .stat{flex:1;text-align:center;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:6px 4px;font-weight:800;font-size:14px}
+.money-row .stat small{display:block;font-size:10px;color:var(--sub)}
+.stress-warn{color:#d63d3d!important}
+.cmd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmd-btn{
+ min-height:74px;border-radius:18px;background:var(--btn);border:2px solid var(--line);
+ box-shadow:0 4px 0 var(--line);padding:10px;text-align:left;display:flex;gap:10px;align-items:center;
+}
+.cmd-btn .cicon{font-size:28px;flex:none}
+.cmd-btn b{font-size:16px;display:block}
+.cmd-btn span{font-size:11px;color:var(--sub);font-weight:700;line-height:1.45;display:block}
+.cmd-btn.wide{grid-column:1/-1}
+.aff-list{display:flex;flex-direction:column;gap:6px}
+.aff-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:5px 12px 5px 6px;min-height:52px}
+.aff-row .mini{width:42px;flex:none}
+.aff-row .mini svg{width:100%;height:auto;display:block}
+.aff-row .aname{font-weight:800;font-size:14px;width:96px;flex:none}
+.aff-row .hearts{color:var(--pink);font-size:15px;letter-spacing:2px;flex:1}
+.aff-row .astage{font-size:11px;font-weight:800;color:var(--sub)}
+.bomb{font-size:16px;animation:bombshake .5s infinite alternate}
+@keyframes bombshake{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.bomb{animation:none}.bar>i{transition:none}}
+
+/* ---------- dialogue / scene ---------- */
+.scene{
+ position:relative;border-radius:22px;overflow:hidden;border:2px solid var(--line);
+ min-height:330px;box-shadow:var(--shadow);margin-bottom:10px;
+}
+.scene .bg-deco{position:absolute;inset:0;pointer-events:none}
+.scene .actor{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(62%,300px);transition:opacity .25s}
+.scene .actor svg{width:100%;height:auto;display:block}
+.scene .actor.side{left:auto;right:2%;transform:none;width:min(46%,220px);opacity:.95}
+.scene .actor.left{left:2%;transform:none;width:min(46%,220px)}
+.place-tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.88);color:#7a2b52;font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;z-index:3}
+.hearts-pop{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.hearts-pop i{position:absolute;color:#ff6fa5;font-style:normal;animation:floatup 1.6s ease-out forwards}
+@keyframes floatup{0%{transform:translateY(10px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-130px) scale(1.25);opacity:0}}
+.msg-box{
+ background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:14px 16px 12px;
+ box-shadow:var(--shadow);min-height:126px;position:relative;cursor:pointer;padding-bottom:30px;
+}
+.msg-name{display:inline-block;background:linear-gradient(180deg,#ff8fab,var(--pink-d));color:#fff;font-weight:800;font-size:13px;padding:3px 14px;border-radius:999px;margin-bottom:7px}
+.msg-name.narr{background:var(--sub)}
+.msg-text{font-size:16.5px;line-height:1.75;font-weight:700;white-space:pre-wrap;min-height:58px}
+.msg-next{position:absolute;right:14px;bottom:8px;color:var(--pink);font-size:13px;font-weight:800;animation:bob .7s infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(3px)}}
+.choice-list{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.choice-btn{min-height:52px;border-radius:16px;background:var(--btn);border:2px solid var(--pink);box-shadow:0 4px 0 var(--line);font-size:15px;font-weight:800;padding:10px 14px;text-align:left}
+.choice-btn small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+
+/* ---------- select cards ---------- */
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.person-card{border-radius:18px;background:var(--btn);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);padding:8px 8px 10px;text-align:center;min-height:44px}
+.person-card svg{width:74%;max-width:110px;height:auto}
+.person-card b{display:block;font-size:15px}
+.person-card .hearts{color:var(--pink);font-size:13px;letter-spacing:2px}
+.person-card span{font-size:11px;color:var(--sub);font-weight:700;display:block;line-height:1.5}
+.place-btn{min-height:64px;border-radius:18px;background:var(--btn);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);padding:10px;text-align:left;display:flex;gap:10px;align-items:center;width:100%}
+.place-btn .cicon{font-size:26px}
+.place-btn b{font-size:15px;display:block}
+.place-btn span{font-size:11px;color:var(--sub);font-weight:700;display:block}
+.back-btn{min-height:48px;border-radius:999px;background:var(--btn);border:2px solid var(--line);font-weight:800;font-size:14px;padding:8px 20px;margin-top:10px}
+.detail-head{display:flex;gap:14px;align-items:center}
+.detail-head .dport{width:110px;flex:none}
+.detail-head .dport svg{width:100%;height:auto}
+.kv{font-size:13.5px;line-height:1.9;font-weight:700}
+.kv b{color:var(--rose)}
+@media(prefers-color-scheme:dark){.kv b{color:#ffb7d5}}
+.toast{
+ position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ transform:translateX(-50%);background:#43253a;color:#ffeef5;font-weight:800;font-size:14px;
+ padding:11px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:50;max-width:92vw;text-align:center;
+}
+.ending-title{font-family:"Kaisei Decol",serif;font-size:clamp(24px,7vw,34px);text-align:center;margin:10px 0 4px;color:var(--rose)}
+@media(prefers-color-scheme:dark){.ending-title{color:#ffb7d5}}
+.ending-sub{text-align:center;font-weight:800;color:var(--sub);font-size:13px;margin-bottom:8px}
+.help-list{font-size:14px;line-height:1.9;font-weight:700;padding-left:1.2em;margin:6px 0}
+@media(min-width:900px){#app{max-width:620px}.scene{min-height:400px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="toast"></div>
+<script>
+"use strict";
+/* ================= ときめきユリチャロス ================= */
+var $=function(s){return document.querySelector(s)};
+var app=$("#app");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function irnd(a,b){return Math.floor(rnd(a,b+1))}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function toast(msg){var t=$("#toast");t.innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(function(){t.innerHTML=""},2400)}
+
+/* ---------- save ---------- */
+var SAVE_KEY="yuri_tokimemo_save_v1", END_KEY="yuri_tokimemo_endings_v1";
+var memStore={};
+function storeGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return memStore[k]||null}}
+function storeSet(k,v){memStore[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function storeDel(k){delete memStore[k];try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- audio ---------- */
+var AC=null,master=null,bgmOn=true,bgmTimer=null,bgmStep=0,bgmMode="title",audioWanted=false;
+function audioInit(){
+ if(AC){ if(AC.state!=="running"){AC.resume().catch(function(){})} return true }
+ try{
+  var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx)return false;
+  AC=new Ctx(); master=AC.createGain(); master.gain.value=0.9; master.connect(AC.destination);
+  if(navigator.audioSession){try{navigator.audioSession.type="playback"}catch(e){}}
+  AC.resume().catch(function(){});
+  return true;
+ }catch(e){return false}
+}
+function tone(freq,dur,type,vol,when,slideTo){
+ if(!AC||AC.state!=="running")return;
+ var t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+ o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||0.12,t+0.02);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+}
+function se(name){
+ if(!audioInit())return;
+ if(name==="tap")tone(880,0.08,"sine",0.06);
+ else if(name==="heart"){tone(1046,0.16,"sine",0.1);tone(1318,0.22,"sine",0.1,0.09);tone(1568,0.3,"sine",0.09,0.18)}
+ else if(name==="bad"){tone(330,0.25,"triangle",0.09,0,220)}
+ else if(name==="fanfare"){[523,659,784,1046,784,1046].forEach(function(f,i){tone(f,0.32,"triangle",0.11,i*0.14)})}
+ else if(name==="bomb"){tone(196,0.4,"sawtooth",0.05,0,98)}
+ else if(name==="coin"){tone(988,0.1,"square",0.05);tone(1319,0.2,"square",0.05,0.08)}
+}
+/* gentle music-box BGM: chord arpeggio, mood shifts by mode */
+var BGM_CONF={
+ title:{tempo:340,chords:[[261.6,329.6,392,523.3],[220,261.6,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392]]},
+ main:{tempo:300,chords:[[293.7,370,440,587.3],[246.9,293.7,370,493.9],[220,261.6,329.6,440],[261.6,329.6,392,523.3]]},
+ date:{tempo:380,chords:[[329.6,415.3,493.9,659.3],[261.6,329.6,392,523.3],[293.7,370,440,587.3],[246.9,311.1,370,493.9]]},
+ ending:{tempo:420,chords:[[261.6,329.6,392,523.3],[349.2,440,523.3,698.5],[220,261.6,329.6,440],[196,293.7,392,587.3]]}
+};
+function bgmStart(mode){
+ if(mode)bgmMode=mode;
+ audioWanted=true;
+ if(!bgmOn)return;
+ if(!audioInit())return;
+ if(bgmTimer)return;
+ var tick=function(){
+  if(!bgmOn||!AC)return;
+  if(AC.state==="running"){
+   var conf=BGM_CONF[bgmMode]||BGM_CONF.title;
+   var chord=conf.chords[Math.floor(bgmStep/8)%conf.chords.length];
+   var idx=[0,1,2,3,2,1,2,3][bgmStep%8];
+   tone(chord[idx]*2,0.5,"sine",0.045);
+   if(bgmStep%8===0)tone(chord[0]/1,1.6,"triangle",0.05);
+   if(bgmStep%4===2)tone(chord[1],0.9,"triangle",0.03);
+   bgmStep++;
+  }
+  bgmTimer=setTimeout(tick,(BGM_CONF[bgmMode]||BGM_CONF.title).tempo);
+ };
+ tick();
+}
+function bgmStop(){if(bgmTimer){clearTimeout(bgmTimer);bgmTimer=null}}
+function audioRecover(){
+ if(!audioWanted)return;
+ if(AC&&AC.state!=="running"){AC.resume().catch(function(){})}
+ if(bgmOn&&!bgmTimer)bgmStart();
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)audioRecover()});
+window.addEventListener("focus",audioRecover);
+window.addEventListener("pageshow",audioRecover);
+document.addEventListener("pointerdown",function(){if(audioWanted)audioRecover()},{passive:true});
+
+/* ---------- portraits (hand-drawn SVG busts) ---------- */
+function faceSVG(mood,opts){
+ opts=opts||{};
+ var eyeY=104, lx=82, rx=118;
+ var eyes="",mouth="",blush="";
+ if(mood==="happy"||mood==="love"){
+  eyes='<path d="M'+(lx-8)+' '+eyeY+' Q'+lx+' '+(eyeY-9)+' '+(lx+8)+' '+eyeY+'" stroke="#3a2430" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+      +'<path d="M'+(rx-8)+' '+eyeY+' Q'+rx+' '+(eyeY-9)+' '+(rx+8)+' '+eyeY+'" stroke="#3a2430" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+ }else if(mood==="sad"){
+  eyes='<circle cx="'+lx+'" cy="'+eyeY+'" r="3.6" fill="#3a2430"/><circle cx="'+rx+'" cy="'+eyeY+'" r="3.6" fill="#3a2430"/>'
+      +'<path d="M'+(lx-9)+' '+(eyeY-13)+' L'+(lx+7)+' '+(eyeY-8)+'" stroke="#3a2430" stroke-width="2.6" stroke-linecap="round"/>'
+      +'<path d="M'+(rx+9)+' '+(eyeY-13)+' L'+(rx-7)+' '+(eyeY-8)+'" stroke="#3a2430" stroke-width="2.6" stroke-linecap="round"/>';
+ }else{
+  eyes='<ellipse cx="'+lx+'" cy="'+eyeY+'" rx="4.4" ry="6" fill="#3a2430"/><ellipse cx="'+rx+'" cy="'+eyeY+'" rx="4.4" ry="6" fill="#3a2430"/>'
+      +'<circle cx="'+(lx+1.6)+'" cy="'+(eyeY-2)+'" r="1.6" fill="#fff"/><circle cx="'+(rx+1.6)+'" cy="'+(eyeY-2)+'" r="1.6" fill="#fff"/>';
+ }
+ if(opts.grin) mouth='<path d="M86 128 Q100 142 114 128 Q100 134 86 128Z" fill="#fff" stroke="#3a2430" stroke-width="2.4"/>';
+ else if(mood==="happy"||mood==="love") mouth='<path d="M88 127 Q100 139 112 127" stroke="#3a2430" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ else if(mood==="sad") mouth='<path d="M90 133 Q100 126 110 133" stroke="#3a2430" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ else if(mood==="surprise") mouth='<ellipse cx="100" cy="130" rx="5" ry="6.5" fill="#8a4a52"/>';
+ else mouth='<path d="M91 129 Q100 134 109 129" stroke="#3a2430" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+ if(mood==="blush"||mood==="love"||opts.blushy)
+  blush='<ellipse cx="66" cy="120" rx="11" ry="6" fill="#ff9ebb" opacity=".75"/><ellipse cx="134" cy="120" rx="11" ry="6" fill="#ff9ebb" opacity=".75"/>';
+ return blush+eyes+mouth;
+}
+function portrait(id,mood){
+ mood=mood||"normal";
+ var skin="#ffe3cf", s="";
+ var body=function(color,inner){
+  return '<path d="M28 240 C34 196 58 178 100 178 C142 178 166 196 172 240Z" fill="'+color+'"/>'+(inner||"");
+ };
+ var neck='<rect x="90" y="140" width="20" height="34" rx="8" fill="#f7cdb0"/>';
+ var face='<ellipse cx="100" cy="102" rx="46" ry="52" fill="'+skin+'"/>';
+ if(id==="yuri"){
+  s='<path d="M40 240 C34 150 40 44 100 38 C160 44 166 150 160 240 L128 240 C138 180 136 120 128 92 L72 92 C64 120 62 180 72 240Z" fill="#5b3a4a"/>'
+   +body("#ffb7d5",'<path d="M78 182 L100 214 L122 182 L112 176 L100 196 L88 176Z" fill="#fff"/>')
+   +neck+face
+   +'<path d="M52 108 C48 52 74 34 100 34 C126 34 152 52 148 108 C140 74 124 62 108 66 C116 54 104 46 92 56 C74 58 58 76 52 108Z" fill="#6d4457"/>'
+   +'<g transform="translate(140 58)"><path d="M0 0 L-16 -10 L-14 8Z M0 0 L16 -10 L14 8Z" fill="#ff6fa5"/><circle r="5" fill="#e84b84"/></g>'
+   +faceSVG(mood,{blushy:mood==="normal"});
+ }else if(id==="hapi"){
+  s=body("#3f7d5c",'<path d="M84 180 L100 202 L116 180 L108 174 L100 188 L92 174Z" fill="#2c5a42"/>'
+    +'<path d="M62 196 Q100 226 138 196" stroke="#222" stroke-width="7" fill="none"/>'
+    +'<rect x="50" y="188" width="18" height="26" rx="7" fill="#333"/><rect x="132" y="188" width="18" height="26" rx="7" fill="#333"/>'
+    +'<circle cx="59" cy="201" r="4" fill="#ff6fa5"/><circle cx="141" cy="201" r="4" fill="#ff6fa5"/>')
+   +neck+face
+   +'<path d="M50 96 L42 52 L64 66 L62 34 L84 54 L92 26 L106 50 L124 28 L128 56 L150 42 L144 72 L156 66 L148 100 C138 70 120 60 100 62 C78 60 58 72 50 96Z" fill="#2e2a33"/>'
+   +'<path d="M88 146 Q100 154 112 146 L108 158 Q100 162 92 158Z" fill="#2e2a33" opacity=".8"/>'
+   +faceSVG(mood,{grin:mood==="happy"||mood==="normal"});
+ }else if(id==="misudo"){
+  s=body("#7ea6c9",'<path d="M72 240 L78 186 L122 186 L128 240Z" fill="#fdf6ec"/>'
+    +'<path d="M78 186 Q100 200 122 186" stroke="#e8b4c8" stroke-width="5" fill="none"/>'
+    +'<path d="M92 214 q8 -8 16 0 q-8 8 -16 0" fill="#ff8fab"/>')
+   +neck+face
+   +'<path d="M52 100 C50 52 72 36 100 36 C128 36 150 52 148 100 C142 68 126 56 100 56 C74 56 58 68 52 100Z" fill="#6b4a2f"/>'
+   +faceSVG(mood,{})
+   +'<g stroke="#5a4632" stroke-width="2.6" fill="rgba(255,255,255,.14)"><rect x="64" y="92" width="32" height="24" rx="8"/><rect x="104" y="92" width="32" height="24" rx="8"/><path d="M96 100 L104 100" fill="none"/></g>';
+ }else if(id==="pyu"){
+  s=body("#33415e",'<path d="M84 178 L100 216 L116 178 L104 172 L100 182 L96 172Z" fill="#fff"/>'
+    +'<path d="M100 184 L94 196 L100 232 L106 196Z" fill="#f2b544"/>'
+    +'<circle cx="136" cy="206" r="5" fill="#f2b544"/>')
+   +neck+face
+   +'<path d="M52 94 C52 48 76 34 104 36 C132 38 150 56 148 94 C140 62 118 52 92 56 C70 60 58 72 52 94Z" fill="#3a3a42"/>'
+   +'<path d="M56 140 Q100 162 144 140 L140 156 Q100 174 60 156Z" fill="#3a3a42" opacity=".28"/>'
+   +faceSVG(mood,{grin:mood==="happy"});
+ }else if(id==="ojiki"){
+  s=body("#6d7f6a",'<path d="M80 178 L100 208 L120 178 L110 172 L100 190 L90 172Z" fill="#f3ead8"/>'
+    +'<path d="M74 182 Q100 198 126 182 L122 196 Q100 210 78 196Z" fill="#b5524f"/>')
+   +neck+'<ellipse cx="100" cy="102" rx="46" ry="52" fill="#f7d3b4"/>'
+   +'<path d="M54 92 C56 50 78 38 100 38 C122 38 144 50 146 92 C138 64 122 54 100 54 C78 54 62 64 54 92Z" fill="#c9c9c9"/>'
+   +faceSVG(mood,{})
+   +'<path d="M82 124 Q100 116 118 124 Q112 136 100 134 Q88 136 82 124Z" fill="#d9d9d9"/>';
+ }else if(id==="ohara"){
+  s=body("#e8e3f5",'<text x="100" y="222" font-size="21" text-anchor="middle" fill="#ff6fa5" font-weight="bold">★</text>'
+    +'<path d="M76 182 Q100 196 124 182" stroke="#b9a8e8" stroke-width="6" fill="none"/>')
+   +neck+face
+   +'<path d="M50 104 C46 48 72 34 100 34 C128 34 154 48 150 104 L138 104 C140 76 132 62 100 62 C68 62 60 76 62 104Z" fill="#22222b"/>'
+   +faceSVG(mood,{})
+   +'<g stroke="#222" stroke-width="2.8" fill="rgba(255,255,255,.12)"><circle cx="81" cy="104" r="15"/><circle cx="119" cy="104" r="15"/><path d="M96 102 L104 102" fill="none"/></g>';
+ }
+ return '<svg viewBox="0 0 200 240" role="img" aria-label="'+id+'">'+s+'</svg>';
+}
+
+/* ---------- data ---------- */
+var CHARS={
+ hapi:{name:"ハピチャン",role:"本命の男の子",tag:"あまのじゃくでいい加減、でも本当はとても優しい。冗談と下ネタでいつも笑わせてくる、物知りでひょうきんな人。",
+  pref:"music",prefLabel:"音楽の話が合う子",favPlaces:["live","record","karaoke"],color:"#3f7d5c",
+  meet:"よっ、ユリチャロス。今日も内気全開だな。……ほら、笑った。笑顔の方が100倍かわいいって、いつも言ってるだろ？"},
+ misudo:{name:"ミスド",role:"真面目な男の子",tag:"いつもユリチャロスを心配してくれる。料理が得意でマメ。悩み相談にのってくれる、頼れる人。",
+  pref:"cook",prefLabel:"家庭的で優しい子",favPlaces:["cafe","park","movie"],color:"#7ea6c9",
+  meet:"ユリチャロス、ちゃんとご飯食べてる？ 顔色が少し悪い気がして……。無理しちゃだめだよ。"},
+ pyu:{name:"ピューさん",role:"経営者でお金持ち",tag:"面倒見がとてもいい経営者。よくご飯に連れて行ってくれる。お酒とスナックが大好き。",
+  pref:"charm",prefLabel:"華やかで明るい子",favPlaces:["restaurant","snack","cafe"],color:"#33415e",
+  meet:"おう、ユリチャロス。腹減ってないか？ 今日はうまいもん食わせてやる。遠慮すんなよ。"},
+ ojiki:{name:"我孫子のオジキ",role:"人生の先輩（攻略対象外）",tag:"還暦近いがとても元気で紳士。昔ユリチャロスと関係があったらしい。今は妻子持ちの、頼れる大人。",
+  pref:"stamina",prefLabel:"元気で前向きな子",favPlaces:["park","cafe"],color:"#6d7f6a",
+  meet:"やあ、ユリチャロス。元気そうで何よりだ。……昔のことは昔。今は君の幸せを、ただ応援しているよ。"},
+ ohara:{name:"大原さん",role:"ハピチャンの旧友",tag:"人見知りで、ラーメンとアイドルが大好き。ハピチャンの旧友。打ち解けると意外とよく喋る。",
+  pref:"study",prefLabel:"話をよく聞いてくれる子",favPlaces:["ramen","record","movie"],color:"#8a7bc9",
+  meet:"あ……どうも、大原です。ハピチャンの友達で……。あの、ラーメン、好きですか……？"}
+};
+var CHAR_IDS=["hapi","misudo","pyu","ojiki","ohara"];
+var ROMANCE_IDS=["hapi","misudo","pyu","ohara"];
+var PLACES={
+ cafe:{name:"カフェ",icon:"☕",cost:1200,desc:"ゆっくりおしゃべり",bg:"linear-gradient(180deg,#ffe8d6,#ffd9c2 55%,#e8a87c)",deco:"☕ 🍰 ☕"},
+ live:{name:"ライブハウス",icon:"🎸",cost:3000,desc:"音楽で盛り上がる",bg:"linear-gradient(180deg,#2b2140,#4a2b5e 55%,#7a3b69)",deco:"🎵 ✨ 🎶"},
+ record:{name:"レコード屋",icon:"💿",cost:800,desc:"掘り出し物を探す",bg:"linear-gradient(180deg,#e8ddc9,#d9c39a 55%,#a97c50)",deco:"💿 🎧 💿"},
+ ramen:{name:"ラーメン屋",icon:"🍜",cost:1000,desc:"熱々の一杯",bg:"linear-gradient(180deg,#ffe3c2,#ffc98a 55%,#e07b39)",deco:"🍜 ♨ 🍥"},
+ park:{name:"公園",icon:"🌸",cost:0,desc:"のんびりお散歩",bg:"linear-gradient(180deg,#bfe6f5,#d8f3dc 60%,#8fd0a0)",deco:"🌸 🌷 🌸"},
+ movie:{name:"映画館",icon:"🎬",cost:1800,desc:"話題の映画を観る",bg:"linear-gradient(180deg,#3a3f66,#5a4a7a 55%,#8a5a7a)",deco:"🎬 🍿 🎞"},
+ restaurant:{name:"高級レストラン",icon:"🍽️",cost:8000,desc:"ちょっと贅沢な夜",bg:"linear-gradient(180deg,#4a2b3a,#7a3b4f 55%,#b56a6a)",deco:"🍷 ✨ 🕯"},
+ snack:{name:"スナック",icon:"🎤",cost:4000,desc:"カラオケとお酒",bg:"linear-gradient(180deg,#33254d,#5e2b5e 55%,#a03b69)",deco:"🎤 🥃 ✨"},
+ karaoke:{name:"カラオケ",icon:"🎤",cost:2000,desc:"思いっきり歌う",bg:"linear-gradient(180deg,#ffd6e8,#ffb7d5 55%,#ff8fab)",deco:"🎤 🎵 🎶"}
+};
+var PARAMS={
+ study:{name:"学力",icon:"📚",color:"#7ea6c9"},
+ charm:{name:"魅力",icon:"💄",color:"#ff6fa5"},
+ stamina:{name:"体力",icon:"🏃",color:"#57c7a3"},
+ music:{name:"音楽",icon:"🎵",color:"#8a7bc9"},
+ cook:{name:"料理",icon:"🍳",color:"#f2a65a"}
+};
+var COMMANDS=[
+ {id:"study",icon:"📚",name:"勉強する",desc:"学力↑ ストレス少し",param:"study",gain:7,stress:8},
+ {id:"charm",icon:"💄",name:"おしゃれ",desc:"魅力↑ ¥1,000",param:"charm",gain:7,stress:3,cost:1000},
+ {id:"stamina",icon:"🏃",name:"運動する",desc:"体力↑ ストレス解消",param:"stamina",gain:7,stress:-6},
+ {id:"music",icon:"🎵",name:"音楽を楽しむ",desc:"音楽↑ ストレス解消",param:"music",gain:7,stress:-4},
+ {id:"cook",icon:"🍳",name:"料理の練習",desc:"料理↑ 優しい味",param:"cook",gain:7,stress:2},
+ {id:"baito",icon:"💰",name:"バイトする",desc:"¥6,000 ストレス大",param:null,gain:0,stress:12,money:6000},
+ {id:"rest",icon:"🛌",name:"ゆっくり休む",desc:"ストレス大幅回復",param:"stamina",gain:2,stress:-30,wide:true}
+];
+var MONTHS=["4月","4月","5月","5月","6月","6月","7月","7月","8月","8月","9月","9月","10月","10月","11月","11月","12月","12月","1月","1月","2月","2月","3月","3月"];
+var TOTAL_PERIODS=24;
+function periodLabel(p){return MONTHS[p]+(p%2===0?"上旬":"下旬")}
+function seasonOf(p){if(p<4)return"春";if(p<10)return"夏";if(p<16)return"秋";if(p<22)return"冬";return"春"}
+function stageOf(aff){
+ if(aff>=85)return"大好き💖";if(aff>=65)return"ときめき💗";if(aff>=45)return"気になる💓";
+ if(aff>=25)return"友達";if(aff>=10)return"知り合い";return"顔見知り";
+}
+function heartsOf(aff){
+ var n=aff>=85?5:aff>=65?4:aff>=45?3:aff>=25?2:aff>=10?1:0,s="";
+ for(var i=0;i<5;i++)s+=i<n?"♥":"♡";
+ return s;
+}
+
+/* ---------- conversation bank ---------- */
+function C(q,a,as,ar,b,bs,br,c,cs,cr){return{q:q,choices:[
+ {t:a,s:as,r:ar},{t:b,s:bs,r:br},{t:c,s:cs,r:cr}]}}
+var TALKS={
+hapi:[
+ C("なあユリチャロス、俺ってどういう男だと思う？ 正直に言ってみ？",
+  "いい加減だけど、優しい人",2,"……おいおい、核心突くなよ。照れるだろ。……ありがとな。",
+  "ひょうきんで物知りな人",1,"物知りってのは、どうでもいい知識ばっかりだけどな。はは。",
+  "下ネタばっかりの人",0,"ばっかりじゃねーよ、たまにだよ、たまに。……まあ、否定はしない。"),
+ C("今日のユリチャロス、なんか色っぽくない？ ……冗談、冗談。似合ってるって意味だよ。",
+  "（赤くなって）もう、からかわないで…",2,"その反応が見たくて言ってるんだよな、俺は。……本当に似合ってるぞ。",
+  "ハピチャンこそ、今日かっこいいよ",1,"お？ 攻めてくるじゃん。……やるな、ユリチャロス。",
+  "セクハラです",0,"はい、すいませんでしたー。……でも似合ってるのは本当。"),
+ C("最近さ、昔の曲ばっかり聴いちゃうんだよな。歳かな。",
+  "私も。好きな曲、教えて？",2,"お、話が合うじゃん。今度一緒に聴こうぜ。俺の秘蔵プレイリスト、聴かせてやる。",
+  "歳のせいじゃないと思うよ",1,"そう言ってくれると助かる。……まあ、歳だけどな。",
+  "新しい曲も聴いたら？",0,"正論パンチやめてくれ。……まあ、その通りなんだけど。"),
+ C("ユリチャロスはさ、落ち込んだ時どうしてる？",
+  "音楽を聴いて、じっとしてる",2,"わかる。俺もだ。……今度落ち込んだら、俺が変な冗談で笑わせてやるよ。",
+  "誰かに相談する",1,"いいじゃん。……その相手、俺でもいいんだぜ？",
+  "考えないようにする",0,"それ、余計に考えちゃうやつだろ。……無理すんなよ。"),
+ C("なあ、もし俺が急に真面目になったらどうする？",
+  "心配で眠れない",2,"ははは！ 正解。俺はこのままがいいんだよな、ユリチャロスの前では。",
+  "素敵だと思う",1,"……そうか。じゃあ、たまに真面目になるか。たまに、な。",
+  "ありえない",0,"断言すんなよ。……まあ、俺もそう思うけど。"),
+ C("ユリチャロスの笑顔ってさ、なんか……ずるいよな。",
+  "え…？ どういうこと？",2,"見ると、こっちまで元気になっちまうってこと。……ほら、また笑った。",
+  "ありがとう…",1,"素直に受け取るじゃん。成長したな、ユリチャロス。",
+  "そんなことないよ",0,"謙遜すんな。俺が言うんだから間違いない。"),
+ C("将来の夢とかある？ 俺は宝くじ当てて昼寝三昧。",
+  "私も、のんびり幸せに暮らしたい",2,"いい夢じゃん。……その隣、空いてたりする？ なんて、冗談だよ。半分な。",
+  "音楽で何かできたらいいな",1,"お、いいね。ユリチャロスの音楽、俺は好きだぜ。",
+  "特にないかな",0,"まあ、俺も似たようなもんだ。一緒に昼寝でもするか。"),
+ C("今日は楽しかったな。……また誘ってもいい？",
+  "うん、私も楽しかった",2,"よし、言質取った。次はもっと笑わせてやるから覚悟しろよ。",
+  "ハピチャンが誘ってくれるなら",1,"じゃあ誘う。断ったら拗ねるからな。",
+  "考えとく",0,"つれねーなあ。……まあ、待つけど。")
+],
+misudo:[
+ C("ユリチャロス、最近ちゃんと眠れてる？ 目の下、少しクマが……。",
+  "心配してくれてありがとう",2,"当然だよ。ユリチャロスが元気じゃないと、僕も落ち着かないんだ。",
+  "大丈夫、平気だよ",1,"そう？ 無理してたら言ってね。すぐ駆けつけるから。",
+  "ほっといて",0,"……ごめん。でも、心配なものは心配なんだ。"),
+ C("今度、僕の手料理食べてくれる？ 得意な煮物があるんだ。",
+  "食べたい！ 楽しみにしてる",2,"本当？ じゃあ腕によりをかけるよ。ユリチャロスの好物も入れるね。",
+  "料理、教えてほしいな",1,"いいよ。一緒に作ろう。きっと楽しいよ。",
+  "外食の方がいい",0,"そ、そうか……。まあ、たまには外もいいよね。"),
+ C("悩みがあったら、なんでも言ってね。聞くことしかできないけど。",
+  "ミスドに話すと安心する",2,"……ありがとう。そう言ってもらえると、僕も嬉しいよ。",
+  "ありがとう、心強いよ",1,"うん。いつでも連絡して。",
+  "悩みなんてないよ",0,"そうか……。でも、溜め込まないでね。"),
+ C("ユリチャロスは、どんな人がタイプなの？ ……参考までに。",
+  "優しくて、まめな人かな",2,"そ、そうなんだ……。……僕、もっと頑張るよ。",
+  "一緒にいて安心できる人",1,"安心感か……大事だよね。",
+  "面白い人",0,"面白い……か。僕、冗談は苦手なんだよね……。"),
+ C("寒くなってきたね。マフラー、貸そうか？",
+  "ありがとう、あったかい…",2,"よかった。……ユリチャロスが風邪引いたら大変だからね。",
+  "ミスドが寒くない？",1,"僕は平気。ユリチャロスの方が心配だよ。",
+  "平気だよ",0,"そう……。でも、冷えたら言ってね。"),
+ C("今日は付き合ってくれてありがとう。楽しかった？",
+  "うん、ほっとした",2,"ほっとした、か。……僕もだよ。また誘っていい？",
+  "楽しかったよ",1,"よかった。また行こうね。",
+  "まあまあかな",0,"そっか……。次はもっと喜んでもらえるようにするよ。")
+],
+pyu:[
+ C("ユリチャロス、遠慮すんな。好きなもん頼め。今日は俺のおごりだ。",
+  "ありがとう、いただきます",2,"そうそう、その素直さがいい。いっぱい食えよ。",
+  "じゃあ一番高いやつを…",1,"はは、いい度胸だ。頼め頼め。",
+  "悪いよ、自分で払う",0,"水臭いこと言うな。俺に格好つけさせてくれ。"),
+ C("仕事は大変だけどな、ユリチャロスの顔見ると疲れが吹っ飛ぶよ。",
+  "ピューさん、いつも元気だね",2,"おう。元気が取り柄だ。……お前さんのおかげでもあるけどな。",
+  "無理しないでね",1,"心配してくれるのか。嬉しいねえ。",
+  "お酒の飲み過ぎじゃない？",0,"うっ、痛いところを……。まあ、ほどほどにするよ。"),
+ C("スナックで歌うのが俺のストレス解消でな。ユリチャロスも歌うか？",
+  "下手だけど、歌ってみたい",2,"いいぞいいぞ！ 下手でも楽しけりゃいいんだ。デュエットしようぜ。",
+  "ピューさんの歌、聴きたい",1,"おう、十八番を披露してやる。惚れるなよ？",
+  "人前は恥ずかしい…",0,"そうか。じゃあ俺の歌で我慢してくれ。"),
+ C("困ったことがあったら言えよ。金でも何でも、力になるからな。",
+  "心強いです、ありがとう",2,"任せとけ。ユリチャロスは俺が守る。……なんてな。",
+  "気持ちだけで嬉しい",1,"遠慮すんなって。……まあ、その謙虚さも好きだけどな。",
+  "お金は借りないよ",0,"借金じゃねえよ、好意だよ。……ま、無理にとは言わん。"),
+ C("若い頃は苦労したもんだ。今はこうして美味いもん食えて幸せだな。",
+  "ピューさんの話、もっと聞きたい",2,"おう、聞かせてやる。長くなるぞ？ ……付き合ってくれるか。",
+  "頑張ったんだね",1,"ああ。でも、まだまだこれからだ。",
+  "今が一番いいね",1,"そうだな。ユリチャロスと飯食えてるしな。"),
+ C("今日は楽しかったな。また飯に付き合ってくれるか？",
+  "ぜひ、楽しみにしてます",2,"よし、次はもっとうまい店に連れてってやる。",
+  "ごちそうさまでした",1,"おう。またいつでも声かけてくれ。",
+  "たまには私がおごるよ",0,"はは、気持ちは嬉しいが、俺に払わせてくれ。")
+],
+ojiki:[
+ C("ユリチャロス、元気そうで何よりだ。散歩は健康にいいぞ。",
+  "オジキも元気そうで安心した",2,"はは、まだまだ若い者には負けんよ。君の笑顔が見られて嬉しい。",
+  "運動、大事だね",1,"そうだ。体が資本だ。無理のない範囲でな。",
+  "散歩は面倒…",0,"こらこら。若いうちから体を大事にしなさい。"),
+ C("昔のことは……まあ、いい思い出として胸にしまっておこう。今は君の幸せを願っているよ。",
+  "ありがとう、オジキ",2,"うむ。君には、君を大事にしてくれる人が似合う。……きっと現れるさ。",
+  "オジキも幸せそうでよかった",1,"ああ、妻には頭が上がらんよ。はは。",
+  "昔に戻りたいな",0,"それはいかん。前を向くんだ、ユリチャロス。君の未来はこれからだ。"),
+ C("人生、焦ることはない。ゆっくりでいいんだ。",
+  "オジキの言葉、沁みる…",2,"ふふ、歳を取るのも悪くない。こうして若い人に偉そうに言える。",
+  "焦っちゃう時もあるけど",1,"それもまた人生だ。焦る自分も認めてやるといい。",
+  "ゆっくりしすぎかも",0,"はは、たまには走るのもいい。バランスだよ。"),
+ C("妻がね、君のことを心配していたよ。今度、家にご飯でも食べに来なさい。",
+  "嬉しい、ぜひ行きたい",2,"うむ、妻の煮物は絶品だぞ。家族みんなで待っているよ。",
+  "奥さんによろしく伝えて",1,"ああ、伝えておく。喜ぶよ。",
+  "遠慮しとく…",0,"そうか。無理にとは言わん。いつでも門は開いているよ。"),
+ C("最近、何か楽しいことはあったかい？",
+  "音楽を聴くのが楽しい",2,"いいねえ。音楽は心の栄養だ。君の感性は素敵だよ。",
+  "友達と出かけること",1,"うむ、人との繋がりは宝だ。大事にしなさい。",
+  "特にないかな",0,"そうか。小さな楽しみを探してみるといい。きっとある。"),
+ C("今日は付き合ってくれてありがとう。楽しかったよ。",
+  "私も。元気をもらえた",2,"それはよかった。またいつでも、話し相手になるよ。",
+  "またお茶しようね",1,"ああ、楽しみにしているよ。",
+  "じゃあ、またね",1,"うむ、気をつけて帰りなさい。")
+],
+ohara:[
+ C("あの……ラーメン、味噌と醤油、どっち派ですか……？",
+  "味噌！ 大原さんは？",2,"僕も味噌です……！ 話が合いますね。おすすめの店、教えます。",
+  "醤油かな",1,"醤油もいいですよね……。今度、食べ比べしましょう。",
+  "ラーメンはあんまり…",0,"そ、そうですか……。じゃあ、別のものでも……。"),
+ C("推しのアイドルの新曲が出て……あ、すみません、オタク話で。",
+  "聞きたい、教えて？",2,"え、本当ですか……！ じゃあ、語らせてもらいます。この曲のサビがですね……！",
+  "好きなものがあるっていいね",1,"はい……。生きがいです。",
+  "アイドルはよく分からない",0,"あ……すみません。引いちゃいましたか……。"),
+ C("ハピチャンとは長い付き合いで……あいつ、いい加減だけど、いい奴なんです。",
+  "うん、私もそう思う",2,"分かってくれますか……。あいつ、ユリチャロスさんの前だと、少し違うんですよね。",
+  "仲良しなんだね",1,"はい。腐れ縁ですけどね。",
+  "いい加減すぎるけどね",0,"はは……まあ、それもあいつの味です。"),
+ C("人見知りで、初対面の人と話すのが苦手で……。",
+  "私も内気だから、気持ち分かる",2,"……ありがとうございます。ユリチャロスさんとは、話しやすいです。",
+  "大原さんは話しやすいよ",1,"え……本当ですか。嬉しいです。",
+  "慣れだよ",0,"そ、そうですよね……。頑張ります。"),
+ C("休みの日は、ライブ映像を観たり、ラーメン屋を巡ったりしてます。",
+  "楽しそう、今度連れてって",2,"ぜひ……！ おすすめの店、リスト作っておきます。",
+  "充実してるね",1,"はい、趣味が生きがいです。",
+  "インドアだね",0,"あ、はい……。出かけるのも、たまにはいいんですけど。"),
+ C("今日は……楽しかったです。また、誘ってもいいですか？",
+  "うん、楽しみにしてる",2,"本当ですか……！ じゃあ、次は推しの話も聞いてください。",
+  "私からも誘うね",1,"え、嬉しいです。待ってます。",
+  "考えとく",0,"あ、はい……。無理のない範囲で……。")
+]
+};
+/* command result flavour + who you may bump into */
+var CMD_LINES={
+ study:"図書館で黙々と勉強した。頭が少し冴えた気がする。",
+ charm:"鏡の前でおしゃれの練習。少し自信がついた。",
+ stamina:"公園を走って汗をかいた。体が軽い。",
+ music:"好きな曲を聴いて、新しいフレーズも浮かんだ。心がほどける。",
+ cook:"料理の練習をした。味見したら、なかなかの出来。",
+ baito:"バイトを頑張った。お給料をゲット！",
+ rest:"家でゆっくり休んだ。心も体も回復した。"
+};
+var ENCOUNTER={
+ study:["misudo","ohara"],charm:["pyu","hapi"],stamina:["ojiki","misudo"],
+ music:["hapi","ohara"],cook:["misudo","pyu"],baito:["pyu","hapi"],rest:["hapi","misudo"]
+};
+var ENCOUNTER_LINES={
+ hapi:"お、ユリチャロス。偶然だな。……運命かもよ？ なんて。",
+ misudo:"あ、ユリチャロス。ちょうど心配してたところだよ。元気そうでよかった。",
+ pyu:"おう、ユリチャロス。飯は食ったか？ まだなら付き合えよ。",
+ ojiki:"やあ、ユリチャロス。いい顔をしているね。その調子だ。",
+ ohara:"あ……ユリチャロスさん。どうも。……偶然ですね。"
+};
+
+/* ---------- game state ---------- */
+var S=null;
+function newState(){
+ return {period:0,stage:"command",money:12000,stress:10,
+  params:{study:20,charm:25,stamina:20,music:30,cook:15},
+  aff:{hapi:15,misudo:12,pyu:10,ojiki:20,ohara:5},
+  neglect:{hapi:0,misudo:0,pyu:0,ojiki:0,ohara:0},
+  dates:{hapi:0,misudo:0,pyu:0,ojiki:0,ohara:0},
+  talkIdx:{hapi:0,misudo:0,pyu:0,ojiki:0,ohara:0},
+  flags:{},done:false};
+}
+function save(){if(S)storeSet(SAVE_KEY,S)}
+function loadSave(){var s=storeGet(SAVE_KEY);return (s&&typeof s.period==="number"&&!s.done)?s:null}
+function addAff(id,n){
+ var before=S.aff[id];
+ S.aff[id]=clamp(S.aff[id]+n,0,100);
+ if(n>0)S.neglect[id]=0;
+ return S.aff[id]-before;
+}
+function sceneBG(kind){
+ var map={
+  spring:"linear-gradient(180deg,#ffe3ee,#ffd6e8 55%,#ffb7d5)",
+  summer:"linear-gradient(180deg,#aee3f5,#d8f3dc 60%,#8fd0a0)",
+  autumn:"linear-gradient(180deg,#ffe8c9,#ffd0a0 55%,#e8a87c)",
+  winter:"linear-gradient(180deg,#dbe9f5,#eef4fb 60%,#c9d9ea)",
+  night:"linear-gradient(180deg,#2b2140,#4a2b5e 60%,#7a3b69)",
+  room:"linear-gradient(180deg,#fff1e0,#ffe3d0 60%,#f2c9a8)"
+ };
+ return map[kind]||map.spring;
+}
+function seasonBG(){var s=seasonOf(S?S.period:0);return s==="夏"?"summer":s==="秋"?"autumn":s==="冬"?"winter":"spring"}
+function seasonDeco(){var s=seasonOf(S?S.period:0);return s==="夏"?"🌻 ☀ 🌻":s==="秋"?"🍁 🍂 🍁":s==="冬"?"❄ ⛄ ❄":"🌸 🌸 🌸"}
+
+/* ---------- dialogue engine ---------- */
+var dlg=null;
+function playDialogue(steps,onDone,opts){
+ opts=opts||{};
+ dlg={steps:steps,i:0,onDone:onDone,bg:opts.bg||sceneBG(seasonBG()),place:opts.place||"",deco:opts.deco||null,typing:null,full:""};
+ bgmStart(opts.bgm||"main");
+ renderDialogue();
+}
+function heartsPop(n){
+ var box=$("#heartsPop");if(!box)return;
+ for(var i=0;i<(n||6);i++){
+  var el=document.createElement("i");el.textContent="♥";
+  el.style.left=(18+Math.random()*64)+"%";el.style.bottom=(30+Math.random()*30)+"%";
+  el.style.fontSize=(16+Math.random()*20)+"px";el.style.animationDelay=(Math.random()*0.35)+"s";
+  box.appendChild(el);
+ }
+ setTimeout(function(){if(box)box.innerHTML=""},2200);
+}
+function renderDialogue(){
+ var step=dlg.steps[dlg.i];
+ if(!step){var cb=dlg.onDone;dlg=null;if(cb)cb();return}
+ var who=step.who||"narr";
+ var name=who==="narr"?"":who==="yuri"?"ユリチャロス":CHARS[who].name;
+ var actor="";
+ if(who!=="narr")actor='<div class="actor">'+portrait(who,step.mood||"normal")+'</div>';
+ else if(step.actor)actor='<div class="actor">'+portrait(step.actor,step.mood||"normal")+'</div>';
+ var choices="";
+ if(step.choices){
+  choices='<div class="choice-list">'+step.choices.map(function(c,idx){
+   return '<button class="choice-btn" data-choice="'+idx+'">'+esc(c.t)+(c.sub?'<small>'+esc(c.sub)+'</small>':"")+'</button>';
+  }).join("")+'</div>';
+ }
+ app.innerHTML=
+  '<div class="scene" style="background:'+dlg.bg+'">'
+  +'<div class="bg-deco" style="font-size:26px;padding:12px;text-align:center;opacity:.85">'+(dlg.deco||seasonDeco())+'</div>'
+  +(dlg.place?'<div class="place-tag">'+esc(dlg.place)+'</div>':"")
+  +actor+'<div class="hearts-pop" id="heartsPop"></div></div>'
+  +'<div class="msg-box" id="msgBox" role="button" tabindex="0" aria-label="次へ進む">'
+  +(name?'<span class="msg-name">'+esc(name)+'</span>':'<span class="msg-name narr">……</span>')
+  +'<div class="msg-text" id="msgText"></div>'
+  +(step.choices?"":'<div class="msg-next">タップで次へ ▼</div>')
+  +'</div>'+choices;
+ window.scrollTo(0,0);
+ /* typewriter */
+ var textEl=$("#msgText");dlg.full=step.text;var shown=0;
+ if(dlg.typing)clearInterval(dlg.typing);
+ dlg.typing=setInterval(function(){
+  shown++;textEl.textContent=dlg.full.slice(0,shown);
+  if(shown>=dlg.full.length){clearInterval(dlg.typing);dlg.typing=null}
+ },24);
+ if(step.fx==="heart"){se("heart");setTimeout(function(){heartsPop(8)},150)}
+ if(step.fx==="bad")se("bad");
+ if(step.fx==="fanfare")se("fanfare");
+ var advance=function(){
+  if(dlg.typing){clearInterval(dlg.typing);dlg.typing=null;textEl.textContent=dlg.full;return}
+  if(step.choices)return;
+  se("tap");dlg.i++;renderDialogue();
+ };
+ $("#msgBox").addEventListener("click",advance);
+ $("#msgBox").addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();advance()}});
+ app.querySelectorAll("[data-choice]").forEach(function(btn){
+  btn.addEventListener("click",function(ev){
+   ev.stopPropagation();
+   var c=step.choices[Number(btn.getAttribute("data-choice"))];
+   se("tap");
+   var extra=c.effect?c.effect():null;
+   if(extra&&extra.length){dlg.steps.splice.apply(dlg.steps,[dlg.i+1,0].concat(extra))}
+   dlg.i++;renderDialogue();
+  });
+ });
+}
+function line(who,text,mood,fx){return{who:who,text:text,mood:mood||"normal",fx:fx}}
+
+/* ---------- title ---------- */
+var confirmNew=false;
+function showTitle(){
+ bgmStart("title");
+ var saveData=loadSave();
+ var endings=storeGet(END_KEY)||{};
+ var cast=CHAR_IDS.map(function(id){
+  return '<div class="cast">'+portrait(id,id==="hapi"?"happy":"normal")+'<div class="cast-name">'+(id==="ojiki"?"オジキ":CHARS[id].name)+'</div></div>';
+ }).join("");
+ var endChips=ROMANCE_IDS.concat(["ojiki","alone"]).map(function(id){
+  var label=id==="alone"?"ひとりエンド":CHARS[id].name;
+  return '<span class="ending-chip'+(endings[id]?" got":"")+'">'+(endings[id]?"♥ ":"♡ ")+label+'</span>';
+ }).join("");
+ app.innerHTML=
+  '<div class="title-wrap">'
+  +'<div class="title-sub">ガールズサイド恋愛シミュレーション</div>'
+  +'<h1 class="game-title">ときめき<br>ユリチャロス</h1>'
+  +'<div class="title-hearts">♥ ♥ ♥</div>'
+  +'<div class="hint">内気なユリチャロスの、1年間の恋の物語。<br>自分を磨いて、デートして、3月に告白しよう。</div>'
+  +'<div class="title-cast"><div class="cast main">'+portrait("yuri","blush")+'<div class="cast-name">ユリチャロス</div></div>'+cast+'</div>'
+  +'<div class="menu">'
+  +(saveData?'<button class="big-btn primary" id="btnContinue">つづきから<small>'+periodLabel(saveData.period)+'から再開（オートセーブ済み）</small></button>':"")
+  +'<button class="big-btn'+(saveData?"":" primary")+'" id="btnNew">'+(confirmNew?"本当に最初から？ もう一度タップ":"はじめから")+'<small>4月から翌年3月まで・全24回</small></button>'
+  +'<div class="title-row"><button class="big-btn" id="btnHelp">遊び方</button>'
+  +'<button class="big-btn" id="btnSound">🔊 音テスト</button>'
+  +'<button class="big-btn" id="btnBgm">BGM '+(bgmOn?"ON":"OFF")+'</button></div>'
+  +'</div>'
+  +'<div class="endings-box"><h3>♥ エンディングコレクション</h3>'+endChips+'</div>'
+  +'</div>';
+ window.scrollTo(0,0);
+ $("#btnNew").addEventListener("click",function(){
+  audioInit();se("tap");
+  if(saveData&&!confirmNew){confirmNew=true;showTitle();return}
+  confirmNew=false;storeDel(SAVE_KEY);S=newState();save();introSequence();
+ });
+ var bc=$("#btnContinue");
+ if(bc)bc.addEventListener("click",function(){audioInit();se("tap");S=saveData;confirmNew=false;gotoStage()});
+ $("#btnHelp").addEventListener("click",function(){audioInit();se("tap");showHelp()});
+ $("#btnSound").addEventListener("click",function(){
+  audioInit();bgmStart("title");se("heart");
+  toast("音が出たらOK！ BGMも流れているよ");
+ });
+ $("#btnBgm").addEventListener("click",function(){
+  audioInit();bgmOn=!bgmOn;
+  if(bgmOn)bgmStart("title");else bgmStop();
+  showTitle();
+ });
+}
+function showHelp(){
+ app.innerHTML='<div class="panel"><h2>♥ 遊び方</h2><ul class="help-list">'
+ +'<li>期間は<b>1年間（4月上旬〜3月下旬、全24回）</b>。</li>'
+ +'<li>毎回まず<b>平日のコマンド</b>（勉強・おしゃれ・運動・音楽・料理・バイト・休む）でパラメータを上げよう。</li>'
+ +'<li>次に<b>週末</b>。気になる人をデートに誘って、場所と会話の選択で好感度を上げよう。</li>'
+ +'<li>相手には<b>好みのタイプ</b>と<b>好きな場所</b>がある。ステータス画面で確認できるよ。</li>'
+ +'<li>好感度が高い人を長く放置すると<b>💣爆弾</b>（不満）が付く。たまに連絡してあげよう。</li>'
+ +'<li>ストレスが溜まると効率が落ちる。休むコマンドで回復を。</li>'
+ +'<li>3月下旬に<b>告白</b>。好感度が高いほど成功しやすい。本命はハピチャン…？</li>'
+ +'<li>我孫子のオジキは妻子持ちの人生の先輩。恋愛対象ではないけど、大切な人だよ。</li>'
+ +'<li>進行は<b>オートセーブ</b>。同じ場所で開けば「つづきから」できるよ。</li>'
+ +'</ul><button class="back-btn" id="btnBack">← タイトルへ</button></div>';
+ $("#btnBack").addEventListener("click",function(){se("tap");showTitle()});
+}
+function introSequence(){
+ playDialogue([
+  line("narr","春。桜の舞う千葉の街。内気な女の子、ユリチャロスの1年が始まる。","normal"),
+  line("yuri","（私、ユリチャロス。人と話すのが少し苦手。でも今年こそ、自分を変えてみたい…）","blush"),
+  line("hapi",CHARS.hapi.meet,"happy"),
+  line("yuri","（ハピチャン…。いつもからかってくるけど、なんだかドキドキする）","blush"),
+  line("misudo",CHARS.misudo.meet,"normal"),
+  line("pyu",CHARS.pyu.meet,"happy"),
+  line("ojiki",CHARS.ojiki.meet,"normal"),
+  line("ohara",CHARS.ohara.meet,"normal"),
+  line("narr","ミスド、ピューさん、我孫子のオジキ、大原さん。そして本命のハピチャン。\n来年の3月、ユリチャロスは誰に告白するのだろう――。","normal")
+ ],function(){S.stage="command";save();showHub()},{bg:sceneBG("spring"),place:"🌸 春のはじまり",bgm:"title"});
+}
+function gotoStage(){
+ if(!S){showTitle();return}
+ if(S.done||S.period>=TOTAL_PERIODS){confessionPhase();return}
+ if(S.stage==="weekend")showWeekend();
+ else showHub();
+}
+
+/* ---------- hub ---------- */
+function topbarHTML(){
+ return '<div class="topbar"><div class="date-pill">'+periodLabel(S.period)
+  +'<small>'+seasonOf(S.period)+'・あと'+(TOTAL_PERIODS-S.period)+'回</small></div>'
+  +'<button class="icon-btn" id="btnStatus" aria-label="ステータス">♥</button>'
+  +'<button class="icon-btn" id="btnTitle" aria-label="タイトルへ">⌂</button></div>';
+}
+function bindTopbar(){
+ var bs=$("#btnStatus"),bt=$("#btnTitle");
+ if(bs)bs.addEventListener("click",function(){se("tap");showStatus()});
+ if(bt)bt.addEventListener("click",function(){se("tap");save();showTitle()});
+}
+function paramsHTML(){
+ var rows=Object.keys(PARAMS).map(function(k){
+  var p=PARAMS[k],v=S.params[k];
+  return '<div class="param-row"><span class="pname">'+p.icon+' '+p.name+'</span>'
+   +'<span class="bar"><i style="width:'+v+'%;background:'+p.color+'"></i></span>'
+   +'<span class="pval">'+v+'</span></div>';
+ }).join("");
+ var stressCls=S.stress>=70?' class="stress-warn"':"";
+ return rows+'<div class="money-row">'
+  +'<div class="stat"><small>所持金</small>¥'+S.money.toLocaleString()+'</div>'
+  +'<div class="stat"><small>ストレス</small><span'+stressCls+'>'+S.stress+'</span> / 100</div></div>';
+}
+function affListHTML(){
+ return '<div class="aff-list">'+CHAR_IDS.map(function(id){
+  var bomb=S.neglect[id]>=5&&S.aff[id]>=25;
+  return '<button class="aff-row" data-char="'+id+'"><span class="mini">'+portrait(id,"normal")+'</span>'
+   +'<span class="aname">'+CHARS[id].name+'</span>'
+   +'<span class="hearts">'+heartsOf(S.aff[id])+'</span>'
+   +(bomb?'<span class="bomb">💣</span>':"")
+   +'<span class="astage">'+stageOf(S.aff[id])+'</span></button>';
+ }).join("")+'</div>';
+}
+function bindAffList(){
+ app.querySelectorAll("[data-char]").forEach(function(b){
+  b.addEventListener("click",function(){se("tap");showCharDetail(b.getAttribute("data-char"))});
+ });
+}
+function objectiveText(){
+ if(S.period>=22)return"もうすぐ告白の時。最後のデートで気持ちを確かめよう。";
+ if(S.stress>=70)return"ストレスが溜まっている…。休むコマンドで回復しよう。";
+ var best=ROMANCE_IDS.slice().sort(function(a,b){return S.aff[b]-S.aff[a]})[0];
+ if(S.aff[best]>=65)return CHARS[best].name+"とは、かなりいい感じ。このままデートを重ねよう。";
+ if(S.period<6)return"まずは自分磨きと、気になる人とのデートから。";
+ return"パラメータを上げて、週末はデートへ。好みのタイプを意識しよう。";
+}
+function showHub(){
+ bgmStart("main");
+ var cmds=COMMANDS.map(function(c){
+  var dis=(c.cost&&S.money<c.cost)?" disabled":"";
+  return '<button class="cmd-btn'+(c.wide?" wide":"")+'" data-cmd="'+c.id+'"'+dis+'>'
+   +'<span class="cicon">'+c.icon+'</span><span><b>'+c.name+'</b><span>'+c.desc+'</span></span></button>';
+ }).join("");
+ app.innerHTML=topbarHTML()
+  +'<div class="panel"><h2>🌸 ユリチャロスの平日</h2>'+paramsHTML()
+  +'<div class="hint" style="margin-top:8px">💡 '+objectiveText()+'</div></div>'
+  +'<div class="panel"><h2>今週は何をする？</h2><div class="cmd-grid">'+cmds+'</div></div>'
+  +'<div class="panel"><h2>♥ みんなの好感度</h2>'+affListHTML()
+  +'<div class="hint" style="margin-top:6px">タップで詳しく見られるよ。💣は放置しすぎのサイン。</div></div>';
+ window.scrollTo(0,0);bindTopbar();bindAffList();
+ app.querySelectorAll("[data-cmd]").forEach(function(b){
+  b.addEventListener("click",function(){doCommand(b.getAttribute("data-cmd"))});
+ });
+}
+function doCommand(cmdId){
+ var c=COMMANDS.filter(function(x){return x.id===cmdId})[0];
+ audioInit();se("tap");
+ if(c.cost)S.money-=c.cost;
+ if(c.money){S.money+=c.money;se("coin")}
+ var eff=S.stress>=80?0.5:1;
+ var gainTxt="";
+ if(c.param){
+  var g=Math.max(1,Math.round(c.gain*eff*rnd(0.8,1.3)));
+  S.params[c.param]=clamp(S.params[c.param]+g,0,100);
+  gainTxt="\n"+PARAMS[c.param].icon+" "+PARAMS[c.param].name+" +"+g;
+ }
+ if(c.money)gainTxt+="\n💰 ¥"+c.money.toLocaleString()+" ゲット";
+ S.stress=clamp(S.stress+c.stress,0,100);
+ S.stage="weekend";save();
+ var steps=[line("narr",CMD_LINES[cmdId]+gainTxt+(eff<1?"\n（疲れていて、あまり身が入らなかった…）":""),"normal")];
+ /* random encounter 45% */
+ if(Math.random()<0.45){
+  var who=pick(ENCOUNTER[cmdId]);
+  steps.push(line(who,ENCOUNTER_LINES[who],who==="hapi"?"happy":"normal"));
+  steps.push({who:"narr",text:"どうする？",choices:[
+   {t:"少しおしゃべりする",effect:function(){
+     var up=addAff(who,3);save();
+     return[line(who,who==="hapi"?"へへ、ユリチャロスと話すと楽しいな。":who==="ojiki"?"うむ、いい時間だった。また話そう。":"話せてよかった。またね、ユリチャロス。","happy","heart"),
+            line("narr",CHARS[who].name+"の好感度が少し上がった ♥","normal")];
+   }},
+   {t:"笑顔で挨拶だけする",effect:function(){
+     addAff(who,1);save();
+     return[line("narr","笑顔で挨拶した。好感度がほんの少し上がった。","normal")];
+   }}
+  ]});
+ }
+ playDialogue(steps,function(){showWeekend()},{bg:sceneBG(seasonBG()),place:periodLabel(S.period)+"・平日",bgm:"main"});
+}
+/* ---------- status / detail ---------- */
+function showStatus(){
+ app.innerHTML=topbarHTML()
+  +'<div class="panel"><h2>🌸 ユリチャロスのステータス</h2>'+paramsHTML()+'</div>'
+  +'<div class="panel"><h2>♥ 好感度</h2>'+affListHTML()+'</div>'
+  +'<button class="back-btn" id="btnBack">← 戻る</button>';
+ bindTopbar();bindAffList();
+ $("#btnBack").addEventListener("click",function(){se("tap");gotoStage()});
+}
+function showCharDetail(id){
+ var c=CHARS[id];
+ var fav=c.favPlaces.map(function(p){return PLACES[p].icon+" "+PLACES[p].name}).join("／");
+ var bomb=S.neglect[id]>=5&&S.aff[id]>=25;
+ app.innerHTML=topbarHTML()
+  +'<div class="panel"><div class="detail-head"><div class="dport">'+portrait(id,S.aff[id]>=65?"blush":"normal")+'</div>'
+  +'<div><h2 style="margin:0">'+c.name+'</h2><div class="hint">'+c.role+'</div>'
+  +'<div style="color:var(--pink);font-size:19px;letter-spacing:3px">'+heartsOf(S.aff[id])+'</div>'
+  +'<div class="hint">'+stageOf(S.aff[id])+'（好感度 '+S.aff[id]+'）'+(bomb?' <span class="bomb">💣</span> 放置しすぎ！':"")+'</div></div></div>'
+  +'<div class="kv" style="margin-top:10px">'+esc(c.tag)
+  +'<br><b>好みのタイプ：</b>'+c.prefLabel+'（'+PARAMS[c.pref].icon+PARAMS[c.pref].name+'）'
+  +'<br><b>好きな場所：</b>'+fav
+  +'<br><b>デート回数：</b>'+S.dates[id]+'回'
+  +(id==="ojiki"?'<br><b>※</b>妻子持ちの人生の先輩。恋愛対象ではなく、大切な相談相手だよ。':"")
+  +'</div></div>'
+  +'<button class="back-btn" id="btnBack">← 戻る</button>';
+ bindTopbar();
+ $("#btnBack").addEventListener("click",function(){se("tap");gotoStage()});
+}
+
+/* ---------- weekend ---------- */
+function showWeekend(){
+ bgmStart("main");
+ app.innerHTML=topbarHTML()
+  +'<div class="panel"><h2>🌷 週末の予定</h2>'
+  +'<div class="hint">'+periodLabel(S.period)+'の週末。どう過ごす？<br>💡 '+objectiveText()+'</div>'
+  +'<div class="menu">'
+  +'<button class="big-btn primary" id="btnDate">💌 デートに誘う<small>気になる人を誘って好感度アップ</small></button>'
+  +'<button class="big-btn" id="btnContact">📱 誰かに連絡する<small>好感度少しアップ／💣解消</small></button>'
+  +'<button class="big-btn" id="btnSolo">🌸 ひとりで過ごす<small>ストレス回復・自分磨き</small></button>'
+  +'</div></div>'
+  +'<div class="panel"><h2>♥ みんなの好感度</h2>'+affListHTML()+'</div>';
+ window.scrollTo(0,0);bindTopbar();bindAffList();
+ $("#btnDate").addEventListener("click",function(){se("tap");showDatePerson()});
+ $("#btnContact").addEventListener("click",function(){se("tap");showContact()});
+ $("#btnSolo").addEventListener("click",function(){
+  se("tap");S.stress=clamp(S.stress-18,0,100);
+  var k=pick(Object.keys(PARAMS));S.params[k]=clamp(S.params[k]+3,0,100);
+  playDialogue([
+   line("yuri","今日はひとりの時間。好きな音楽を聴いて、のんびりしよう。","happy"),
+   line("narr","心がほどけた。ストレス回復、"+PARAMS[k].icon+PARAMS[k].name+" +3。","normal")
+  ],endPeriod,{bg:sceneBG("room"),place:"🏠 おうち時間",bgm:"main"});
+ });
+}
+function showContact(){
+ var cards=CHAR_IDS.map(function(id){
+  var bomb=S.neglect[id]>=5&&S.aff[id]>=25;
+  return '<button class="person-card" data-id="'+id+'">'+portrait(id,"normal")
+   +'<b>'+CHARS[id].name+(bomb?' <span class="bomb">💣</span>':"")+'</b>'
+   +'<span class="hearts">'+heartsOf(S.aff[id])+'</span><span>'+stageOf(S.aff[id])+'</span></button>';
+ }).join("");
+ app.innerHTML=topbarHTML()+'<div class="panel"><h2>📱 誰に連絡する？</h2><div class="card-grid">'+cards+'</div>'
+  +'<button class="back-btn" id="btnBack">← 戻る</button></div>';
+ bindTopbar();
+ $("#btnBack").addEventListener("click",function(){se("tap");showWeekend()});
+ app.querySelectorAll("[data-id]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-id");se("tap");
+   addAff(id,4);save();
+   var reply={
+    hapi:"お、ユリチャロスから連絡なんて珍しい。……嬉しいじゃん。何の用？ 俺に会いたくなった？",
+    misudo:"連絡ありがとう。元気にしてる？ 心配してたんだ。",
+    pyu:"おう、どうした。飯でも行くか？ いつでも誘ってくれ。",
+    ojiki:"やあ、連絡ありがとう。元気そうで何よりだよ。",
+    ohara:"あ……連絡、嬉しいです。今、推しのライブ映像観てました。"
+   }[id];
+   playDialogue([
+    line("narr",CHARS[id].name+"にメッセージを送った。","normal"),
+    line(id,reply,id==="hapi"?"happy":"normal","heart"),
+    line("narr",CHARS[id].name+"の好感度が上がった ♥","normal")
+   ],endPeriod,{bg:sceneBG("room"),place:"📱 メッセージ",bgm:"main"});
+  });
+ });
+}
+function showDatePerson(){
+ var cards=CHAR_IDS.map(function(id){
+  var bomb=S.neglect[id]>=5&&S.aff[id]>=25;
+  return '<button class="person-card" data-id="'+id+'">'+portrait(id,S.aff[id]>=65?"blush":"normal")
+   +'<b>'+CHARS[id].name+(bomb?' <span class="bomb">💣</span>':"")+'</b>'
+   +'<span class="hearts">'+heartsOf(S.aff[id])+'</span>'
+   +'<span>'+(id==="ojiki"?"お茶・相談に誘う":stageOf(S.aff[id]))+'</span></button>';
+ }).join("");
+ app.innerHTML=topbarHTML()+'<div class="panel"><h2>💌 誰を誘う？</h2><div class="card-grid">'+cards+'</div>'
+  +'<button class="back-btn" id="btnBack">← 戻る</button></div>';
+ bindTopbar();
+ $("#btnBack").addEventListener("click",function(){se("tap");showWeekend()});
+ app.querySelectorAll("[data-id]").forEach(function(b){
+  b.addEventListener("click",function(){se("tap");showDatePlace(b.getAttribute("data-id"))});
+ });
+}
+function dateCost(id,placeId){
+ var base=PLACES[placeId].cost;
+ if(id==="pyu")return 0;                 /* ピューさんが全部おごる */
+ if(id==="ojiki")return Math.min(base,500);
+ return Math.round(base/2);               /* 割り勘 */
+}
+function showDatePlace(id){
+ var btns=Object.keys(PLACES).map(function(pid){
+  var p=PLACES[pid],cost=dateCost(id,pid);
+  var fav=CHARS[id].favPlaces.indexOf(pid)>=0;
+  var dis=S.money<cost?" disabled":"";
+  return '<button class="place-btn" data-place="'+pid+'"'+dis+'><span class="cicon">'+p.icon+'</span>'
+   +'<span><b>'+p.name+(fav?' <span style="color:var(--pink)">♥好き</span>':"")+'</b>'
+   +'<span>'+p.desc+'／'+(cost===0?"おごり・無料":"¥"+cost.toLocaleString())+'</span></span></button>';
+ }).join("");
+ app.innerHTML=topbarHTML()
+  +'<div class="panel"><h2>'+CHARS[id].name+'と、どこへ行く？</h2>'
+  +'<div class="hint">所持金 ¥'+S.money.toLocaleString()+(id==="pyu"?"（ピューさんが全部おごってくれる）":id==="ojiki"?"（オジキがほとんど出してくれる）":"（割り勘）")+'</div>'
+  +'<div style="display:flex;flex-direction:column;gap:9px;margin-top:10px">'+btns+'</div>'
+  +'<button class="back-btn" id="btnBack">← 戻る</button></div>';
+ bindTopbar();
+ $("#btnBack").addEventListener("click",function(){se("tap");showDatePerson()});
+ app.querySelectorAll("[data-place]").forEach(function(b){
+  b.addEventListener("click",function(){startDate(id,b.getAttribute("data-place"))});
+ });
+}
+var DATE_OPEN={
+ hapi:"よっ、来たなユリチャロス。今日は俺が笑わせてやるから覚悟しろよ。",
+ misudo:"来てくれてありがとう。今日はゆっくりしようね。無理はしてない？",
+ pyu:"おう、来たな。今日は楽しもうぜ。金は気にすんな。",
+ ojiki:"やあ、来てくれてありがとう。今日はゆっくり話そう。",
+ ohara:"あ、どうも……。来てくれて、嬉しいです。"
+};
+var DATE_PLACE_LINE={
+ live:"ライブ、最高だったな！ 音が体に響いて、生きてるって感じがする。",
+ record:"掘り出し物、見つけた？ こういう宝探しが楽しいんだよな。",
+ ramen:"うまい……。ラーメンは正義だよな。",
+ cafe:"ここの雰囲気、落ち着くね。ゆっくり話そう。",
+ park:"風が気持ちいいね。のんびり歩こう。",
+ movie:"映画、面白かったね。感想、聞かせて？",
+ restaurant:"いい店だろ？ たまには贅沢も大事だ。",
+ snack:"カラオケ、盛り上がったな！ まだまだ歌えるぞ。",
+ karaoke:"歌いまくったな！ ストレス吹っ飛んだだろ？"
+};
+function startDate(id,placeId){
+ audioInit();se("tap");
+ var place=PLACES[placeId],cost=dateCost(id,placeId);
+ /* refusal: rare, kinder when affection high */
+ var refuseChance=S.aff[id]>=45?0.03:S.aff[id]>=25?0.08:0.16;
+ if(Math.random()<refuseChance){
+  addAff(id,2);save();
+  playDialogue([
+   line("narr",CHARS[id].name+"に誘いのメッセージを送った…。","normal"),
+   line(id,id==="hapi"?"悪い、今日はどうしても外せない用事でさ。……次は絶対行くから、拗ねるなよ？":
+           id==="ojiki"?"すまないね、今日は家族の用事で。次は必ずお茶しよう。":
+           "ごめん、今日は都合が悪くて……。次は必ず。約束するよ。","sad"),
+   line("narr","断られてしまった。でも、気遣いが嬉しかった。好感度が少し上がった。","normal")
+  ],endPeriod,{bg:sceneBG("room"),place:"📱 メッセージ",bgm:"main"});
+  return;
+ }
+ S.money-=cost;S.dates[id]++;save();
+ var fav=CHARS[id].favPlaces.indexOf(placeId)>=0;
+ var prefBonus=S.params[CHARS[id].pref]>=60?3:S.params[CHARS[id].pref]>=40?2:0;
+ var gained=3+(fav?2:0)+prefBonus;
+ addAff(id,gained);
+ var steps=[
+  line("narr",place.icon+" "+place.name+"で、"+CHARS[id].name+"と待ち合わせ。","normal"),
+  line(id,DATE_OPEN[id],id==="hapi"||id==="pyu"?"happy":"normal"),
+  line(id,DATE_PLACE_LINE[placeId]+(fav?"\n（"+CHARS[id].name+"は、ここが大好きみたいだ）":""),"happy",fav?"heart":null)
+ ];
+ /* 3 conversation rounds */
+ for(var r=0;r<3;r++){
+  (function(){
+   var talk=TALKS[id][S.talkIdx[id]%TALKS[id].length];S.talkIdx[id]++;
+   var choices=talk.choices.map(function(ch){
+    return {t:ch.t,effect:function(){
+     var pts=ch.s===2?3:ch.s===1?1:-2;
+     addAff(id,pts);save();
+     var mood=ch.s===2?"blush":ch.s===1?"happy":"sad";
+     if(id==="ojiki"&&ch.s===2)mood="happy";
+     return [line(id,ch.r,mood,ch.s===2?"heart":ch.s===0?"bad":null),
+             line("narr",ch.s===2?"ときめいた…！ 好感度が大きく上がった ♥♥":ch.s===1?"いい雰囲気だ。好感度が上がった ♥":"あれ…？ 少し気まずくなった。","normal")];
+    }};
+   });
+   /* shuffle choices so best isn't always first */
+   choices.sort(function(){return Math.random()-0.5});
+   steps.push({who:id,text:talk.q,mood:"normal",choices:choices});
+  })();
+ }
+ steps.push(line("narr","楽しい時間はあっという間。"+CHARS[id].name+"との距離が、少し縮まった気がする。","normal"));
+ if(id==="hapi"&&S.aff.hapi>=65){
+  steps.push(line("hapi","なあ、ユリチャロス。……今日、帰したくねえな。なんて、冗談だよ。……半分な。","blush","heart"));
+  steps.push(line("yuri","（ドキドキが止まらない…。ハピチャン、ずるいよ）","blush"));
+ }
+ save();
+ playDialogue(steps,endPeriod,{bg:place.bg,place:place.icon+" "+place.name+"・"+CHARS[id].name,bgm:"date",deco:place.deco});
+}
+
+/* ---------- period flow / bombs / seasonal events ---------- */
+function endPeriod(){
+ /* neglect & bombs */
+ var bombSteps=[];
+ CHAR_IDS.forEach(function(id){
+  S.neglect[id]++;
+  if(S.aff[id]>=25&&S.neglect[id]===6){
+   bombSteps.push(line("narr","💣 "+CHARS[id].name+"が少し寂しそうだ…。連絡してあげよう。","normal"));
+  }
+  if(S.aff[id]>=25&&S.neglect[id]>=9){
+   S.aff[id]=clamp(S.aff[id]-10,0,100);S.neglect[id]=4;
+   bombSteps.push(line(id,id==="hapi"?"なあ、最近冷たくない？ ……冗談だよ。でも、たまには構ってくれよな。":
+     id==="ojiki"?"久しぶりだね。元気ならそれでいいんだが、少し寂しかったよ。":
+     "最近、会えてないね……。少し寂しかったよ。","sad","bad"));
+   bombSteps.push(line("narr","💣 爆発！ "+CHARS[id].name+"の好感度が下がってしまった…。","normal"));
+  }
+ });
+ S.period++;S.stage="command";
+ if(S.period>=TOTAL_PERIODS){save();confessionPhase(bombSteps);return}
+ save();
+ var ev=seasonalEvent(S.period);
+ var steps=bombSteps.concat(ev||[]);
+ if(steps.length){
+  playDialogue(steps,function(){save();showHub()},{bg:sceneBG(seasonBG()),place:periodLabel(S.period),bgm:"main"});
+ }else showHub();
+}
+function seasonalEvent(p){
+ if(p===8&&!S.flags.natsu){ /* 8月上旬 夏祭り */
+  S.flags.natsu=true;
+  return[line("narr","🎆 夏祭りの季節。浴衣を着て出かけたら、みんなとばったり会った。誰と回ろう？","normal"),
+   {who:"narr",text:"誰と夏祭りを回る？",choices:CHAR_IDS.map(function(id){
+    return{t:CHARS[id].name+"と回る",effect:function(){
+     addAff(id,8);save();
+     return[line(id,id==="hapi"?"浴衣、似合ってるじゃん。……ドキッとしたのは内緒な。":
+       id==="misudo"?"浴衣、素敵だね。はぐれないように、手、繋いでもいい？":
+       id==="pyu"?"おう、浴衣姿いいねえ。屋台、全部おごってやる。":
+       id==="ojiki"?"浴衣がよく似合うね。昔を思い出すよ。……今は、君の未来を応援している。":
+       "浴、浴衣……。すごく、似合ってます。……見惚れちゃいました。","blush","heart"),
+      line("narr","花火が夜空に咲いた。"+CHARS[id].name+"の好感度が大きく上がった ♥♥","normal")];
+    }};
+   })}];
+ }
+ if(p===16&&!S.flags.xmas){ /* 12月上旬 クリスマス前 */
+  S.flags.xmas=true;
+  return[line("narr","🎄 クリスマスが近づいてきた。プレゼント、誰に贈ろう？（¥3,000）","normal"),
+   {who:"narr",text:"誰にプレゼントを贈る？",choices:CHAR_IDS.map(function(id){
+    return{t:CHARS[id].name+"に贈る",effect:function(){
+     if(S.money>=3000)S.money-=3000;
+     addAff(id,9);save();
+     return[line(id,id==="hapi"?"俺に？ ……嬉しいじゃん。お返し、期待してろよ。":
+       id==="misudo"?"僕にプレゼント……？ 大切にするね。ありがとう。":
+       id==="pyu"?"おう、気が利くなあ。お返しは倍返しだ、覚悟しろよ。":
+       id==="ojiki"?"ありがとう。妻と一緒に使わせてもらうよ。気持ちが嬉しいね。":
+       "え、僕に……？ 嬉しすぎて、言葉が出ません……。","blush","heart"),
+      line("narr",CHARS[id].name+"の好感度が大きく上がった ♥♥","normal")];
+    }};
+   }).concat([{t:"今年は自分へのご褒美にする",effect:function(){
+     S.stress=clamp(S.stress-20,0,100);save();
+     return[line("yuri","今年頑張った私に、ご褒美。……うん、幸せ。","happy")];
+   }}])}];
+ }
+ if(p===20&&!S.flags.valentine){ /* 2月上旬 バレンタイン */
+  S.flags.valentine=true;
+  return[line("narr","🍫 バレンタイン。手作りチョコ、誰に渡そう…？ 心臓がうるさい。","normal"),
+   {who:"narr",text:"チョコを誰に渡す？",choices:ROMANCE_IDS.map(function(id){
+    return{t:CHARS[id].name+"に渡す",effect:function(){
+     addAff(id,10);save();
+     return[line("yuri","あの…これ、よかったら。手作り、です…。","blush"),
+      line(id,id==="hapi"?"……手作り？ ユリチャロスが、俺に？ ……やべえ、嬉しすぎて冗談が出てこねえ。ありがとな、本当に。":
+        id==="misudo"?"手作りチョコ……。味わって食べるね。一生の宝物だよ。":
+        id==="pyu"?"おう！ 手作りか。こりゃあ、ホワイトデーは気合い入れなきゃな。":
+        "て、手作りですか……！ 勿体なくて食べられません……。ありがとうございます。","blush","heart"),
+      line("narr",CHARS[id].name+"の好感度が大きく上がった ♥♥♥","normal")];
+    }};
+   }).concat([{t:"オジキに感謝のチョコを渡す",effect:function(){
+     addAff("ojiki",8);save();
+     return[line("ojiki","感謝のチョコか。ありがとう。妻と半分こして食べるよ。君は本当に、いい子だね。","happy","heart")];
+   }},{t:"今年は渡さない",effect:function(){
+     return[line("yuri","（今年は、まだ勇気が出ない…。でも、3月には伝えたい）","normal")];
+   }}])}];
+ }
+ if(p===22&&!S.flags.preFinal){
+  S.flags.preFinal=true;
+  return[line("narr","🌸 3月。桜の蕾が膨らんできた。告白の日まで、あと少し。","normal"),
+   line("yuri","（この1年で、私は少し変われたかな。伝えたい気持ちが、胸いっぱいに広がってる）","blush")];
+ }
+ return null;
+}
+
+/* ---------- confession & endings ---------- */
+function confessionPhase(preSteps){
+ preSteps=preSteps||[];
+ var steps=preSteps.concat([
+  line("narr","🌸 3月下旬。桜満開。1年間の物語も、今日で終わり。","normal"),
+  line("yuri","（伝えなきゃ。私の気持ちを。…勇気を出して）","blush")
+ ]);
+ playDialogue(steps,showConfessionSelect,{bg:sceneBG("spring"),place:"🌸 告白の日",bgm:"ending"});
+}
+function showConfessionSelect(){
+ var cards=ROMANCE_IDS.map(function(id){
+  return '<button class="person-card" data-id="'+id+'">'+portrait(id,"blush")
+   +'<b>'+CHARS[id].name+'</b><span class="hearts">'+heartsOf(S.aff[id])+'</span>'
+   +'<span>'+stageOf(S.aff[id])+'</span></button>';
+ }).join("");
+ app.innerHTML='<div class="panel"><h2>💌 誰に告白する？</h2>'
+  +'<div class="hint">好感度が高いほど、想いは届きやすい。相手の好みのタイプも大事だよ。</div>'
+  +'<div class="card-grid" style="margin-top:10px">'+cards+'</div>'
+  +'<div class="menu"><button class="big-btn" id="btnOjiki">🌸 オジキに感謝を伝える<small>人生の先輩へ、ありがとう</small></button>'
+  +'<button class="big-btn" id="btnAlone">🌷 今年は告白しない<small>自分の未来を選ぶ</small></button></div></div>';
+ window.scrollTo(0,0);
+ app.querySelectorAll("[data-id]").forEach(function(b){
+  b.addEventListener("click",function(){confess(b.getAttribute("data-id"))});
+ });
+ $("#btnOjiki").addEventListener("click",function(){ojikiEnding()});
+ $("#btnAlone").addEventListener("click",function(){aloneEnding()});
+}
+function confess(id){
+ audioInit();
+ var pref=S.params[CHARS[id].pref];
+ var score=S.aff[id]+(pref>=70?12:pref>=50?7:pref>=35?3:0);
+ var success=score>=72;
+ var steps=[
+  line("narr","桜の木の下。"+CHARS[id].name+"を呼び出した。心臓がうるさい。","normal"),
+  line("yuri","あの…私、ずっと伝えたかったことがあって。……"+CHARS[id].name+"のことが、好きです。付き合ってください…！","blush")
+ ];
+ if(success){
+  if(id==="hapi")steps=steps.concat([
+   line("hapi","…………。","surprise"),
+   line("hapi","……やっと言ってくれたな。俺、ずっと待ってたんだぜ？ あまのじゃくだから、自分からは言えなくてさ。","blush"),
+   line("hapi","ユリチャロス。俺はいい加減で、下ネタも言うし、からかってばっかりだけど。……お前を笑わせることだけは、一生やめねえから。","happy","heart"),
+   line("yuri","ハピチャン…！ 私、幸せ…！","love","heart"),
+   line("hapi","ほら、笑った。その笑顔、俺だけのもんだからな。……愛してるぜ、ユリチャロス。","blush","fanfare")
+  ]);
+  else if(id==="misudo")steps=steps.concat([
+   line("misudo","……本当に？ 夢じゃないよね。僕も、ずっとユリチャロスが好きだった。","blush"),
+   line("misudo","これからも、君の健康も、悩みも、全部僕に任せて。ずっとそばにいるよ。","happy","heart"),
+   line("yuri","ミスド…ありがとう。私、安心する。","love","heart")
+  ]);
+  else if(id==="pyu")steps=steps.concat([
+   line("pyu","おう……！ 嬉しいじゃねえか。俺でいいのか？ こんな酒好きのオッサンで。","surprise"),
+   line("pyu","よし、決めた。ユリチャロスは俺が一生、美味いもん食わせて幸せにする。任せとけ。","happy","heart"),
+   line("yuri","ピューさん…！ 頼りにしてます。","love","heart")
+  ]);
+  else steps=steps.concat([
+   line("ohara","え……ええっ！？ ぼ、僕ですか……？ 夢じゃないですよね……？","surprise"),
+   line("ohara","僕も、ずっと好きでした……！ ラーメンも、推し活も、一緒に楽しんでくれるユリチャロスさんが……大好きです。","blush","heart"),
+   line("yuri","大原さん…！ 私も、嬉しい…！","love","heart")
+  ]);
+  steps.push(line("narr","🌸 桜吹雪の中、二人の物語が始まった。","normal","fanfare"));
+  playDialogue(steps,function(){showEnding(id,true)},{bg:sceneBG("spring"),place:"🌸 告白",bgm:"ending"});
+ }else{
+  steps=steps.concat([
+   line(id,id==="hapi"?"……ユリチャロス。気持ちは、すげえ嬉しい。でも、今の俺じゃ、まだお前に釣り合わねえ気がしてさ。……もう少し、時間をくれ。":
+     id==="misudo"?"ありがとう……。でも、僕はまだ、君の隣に立つ自信がなくて。もう少し、友達でいてくれる？":
+     id==="pyu"?"気持ちは嬉しいよ。でも、俺はまだ仕事が忙しくて、君を幸せにできる自信がないんだ。すまない。":
+     "え……。ありがとうございます。でも、僕なんかでいいんでしょうか……。少し、考えさせてください。","sad","bad"),
+   line("yuri","（届かなかった…。でも、伝えたことに後悔はない。私は、前に進めたんだ）","sad"),
+   line("narr","桜は、来年も咲く。ユリチャロスの物語は、まだ続いていく。","normal")
+  ]);
+  playDialogue(steps,function(){showEnding(id,false)},{bg:sceneBG("spring"),place:"🌸 告白",bgm:"ending"});
+ }
+}
+function ojikiEnding(){
+ var high=S.aff.ojiki>=50;
+ var steps=[
+  line("narr","我孫子のオジキに、感謝を伝えに行った。","normal"),
+  line("yuri","オジキ。この1年、たくさん相談にのってくれてありがとう。私、少し強くなれた気がする。","happy"),
+  line("ojiki","うむ、いい顔になった。君は本当に、素敵な女性だよ。","happy","heart"),
+  line("ojiki",high?"妻もね、君のことを娘みたいに思っている。今度、家族みんなでご飯を食べよう。君の幸せを、これからも見守らせてくれ。":
+   "これからも、困った時はいつでも頼りなさい。人生の先輩として、応援しているよ。","normal"),
+  line("yuri","（オジキは、私の大切な人生の先輩。昔のことは昔。今は、温かい感謝だけがある）","happy")
+ ];
+ playDialogue(steps,function(){showEnding("ojiki",high)},{bg:sceneBG("spring"),place:"🌸 感謝",bgm:"ending"});
+}
+function aloneEnding(){
+ var steps=[
+  line("narr","今年は、告白しないことにした。","normal"),
+  line("yuri","（この1年で、私は自分を磨いて、少し自信がついた。恋は、焦らなくていい。私のペースで、私の幸せを掴むんだ）","happy"),
+  line("narr","桜の下で、ユリチャロスは笑った。来年の春、きっと新しいときめきが待っている。","normal","heart")
+ ];
+ playDialogue(steps,function(){showEnding("alone",true)},{bg:sceneBG("spring"),place:"🌸 自分の未来",bgm:"ending"});
+}
+var ENDING_TITLES={
+ hapi:"♥ ハピチャンエンド",misudo:"♥ ミスドエンド",pyu:"♥ ピューさんエンド",
+ ohara:"♥ 大原さんエンド",ojiki:"🌸 オジキ感謝エンド",alone:"🌷 ひとりエンド"
+};
+function showEnding(id,success){
+ S.done=true;save();storeDel(SAVE_KEY);
+ if(success){
+  var endings=storeGet(END_KEY)||{};endings[id]=true;storeSet(END_KEY,endings);
+ }
+ bgmStart("ending");
+ var title=success?ENDING_TITLES[id]:"🌸 届かなかった想い";
+ var sub=success?(id==="hapi"?"本命と結ばれた、最高の春。":"想いが届いた、温かい春。")
+   :"でも、伝えた勇気は本物。来年の春に、もう一度。";
+ var actor=id==="alone"?portrait("yuri","happy")
+   :'<div style="display:flex;justify-content:center;gap:6px"><div style="width:44%">'+portrait("yuri",success?"love":"normal")+'</div>'
+     +'<div style="width:44%">'+portrait(id,success?"blush":"normal")+'</div></div>';
+ app.innerHTML='<div class="panel" style="text-align:center">'
+  +'<div class="ending-title">'+title+'</div><div class="ending-sub">'+sub+'</div>'
+  +(id==="alone"?'<div style="width:52%;margin:0 auto">'+actor+'</div>':actor)
+  +'<div class="kv" style="text-align:left;margin-top:10px">'
+  +Object.keys(PARAMS).map(function(k){return PARAMS[k].icon+PARAMS[k].name+" "+S.params[k]}).join("　")
+  +'<br>'+CHAR_IDS.map(function(cid){return CHARS[cid].name+" "+heartsOf(S.aff[cid])}).join("<br>")
+  +'</div>'
+  +'<div class="menu"><button class="big-btn primary" id="btnAgain">もう一度プレイする</button>'
+  +'<button class="big-btn" id="btnToTitle">タイトルへ</button></div></div>';
+ window.scrollTo(0,0);
+ if(success)se("fanfare");
+ $("#btnAgain").addEventListener("click",function(){se("tap");S=newState();save();introSequence()});
+ $("#btnToTitle").addEventListener("click",function(){se("tap");S=null;showTitle()});
+}
+
+/* ---------- init ---------- */
+window.YURI={getState:function(){return S},setState:function(s){S=s;save()},gotoStage:gotoStage,showTitle:showTitle};
+showTitle();
+</script>
+</body>
+</html>
